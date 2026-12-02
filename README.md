@@ -11,6 +11,16 @@
 
 > 本專案與 Castles Technology 無關，也不是官方驅動程式。使用風險自負。
 
+## 前置需求
+
+- **Windows 10（1607 版以後）或 Windows 11，64 位元 x64。** ARM 處理器的電腦（例如 Snapdragon 筆電）不支援。
+- **系統管理員帳號**（安裝時會跳出確認視窗）。
+- **讀卡機必須是 `VID_0CA6&PID_0010`**：裝置管理員 → 讀卡機（或「其他裝置」）→ 內容 → 詳細資料 → 硬體識別碼。其他 Castles 型號不適用。
+- **「智慧型應用程式控制」必須是關閉的**（Windows 安全性 → 應用程式與瀏覽器控制）。大多數電腦本來就是關閉的；如果是開著的，它會擋下自簽的驅動程式。注意：部分 Windows 版本關掉後要重設系統才能再打開。
+- **公司或學校管理的電腦**可能有應用程式控制政策（WDAC / 群組原則）擋下自簽驅動，需要請 IT 協助。
+- 不需要另外安裝 VC++ 執行階段或 .NET。
+- 要使用的憑證軟體請另外到官方網站安裝：自然人憑證用 [HiCOS](https://moica.nat.gov.tw/rac_plugin.html)，健保卡用[健保卡元件](https://cloudicweb.nhi.gov.tw/cloudic/system/SMC/Eventesting.htm)。
+
 ## 安裝
 
 到 [Releases](../../releases) 下載 `EZ100PU_Setup.exe`，雙擊執行（會要求系統管理員權限）。
