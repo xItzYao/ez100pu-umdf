@@ -1,0 +1,17 @@
+# Python environment
+.venv/
+__pycache__/
+
+# Microsoft WDK NuGet package (not redistributable, >100 MB). See driver/build.ps1 for where it goes.
+tools/
+
+# Castles' original driver files and the full disassembly of them (their copyright).
+# PROTOCOL.md is the write-up of the protocol and stays in the repo.
+original/
+analysis/ezusb64.asm
+
+# Build output, diagnostic traces and logs (machine-specific). Ship the installer via GitHub Releases.
+driver/out/
+*.pdb
+*.ilk
+*.obj

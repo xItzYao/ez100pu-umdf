@@ -1,0 +1,85 @@
+; ez100pu.inf - user-mode (UMDF 2) smart card reader driver for the Castles EZ100PU
+; (USB VID 0CA6 / PID 0010). Runs on top of WinUSB; no kernel-mode code of its own,
+; so it loads with memory integrity (HVCI) turned on.
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = SmartCardReader
+ClassGuid   = {50DD5230-BA8A-11D1-BF5D-0000F805F530}
+Provider    = %ProviderName%
+CatalogFile = ez100pu.cat
+DriverVer   = 12/02/2026,1.0.1.0
+PnpLockdown = 1
+
+[Manufacturer]
+%ProviderName% = Devices,NTamd64
+
+[Devices.NTamd64]
+%DeviceName% = Reader_Install, USB\VID_0CA6&PID_0010
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+ez100pu.dll = 1
+
+[DestinationDirs]
+UMDriverCopy = 13
+
+[UMDriverCopy]
+ez100pu.dll
+
+; ------------------------------------------------------------------ install
+[Reader_Install.NT]
+CopyFiles = UMDriverCopy
+Include   = winusb.inf
+Needs     = WINUSB.NT
+AddReg    = SmartCard_AddReg
+
+[Reader_Install.NT.hw]
+AddReg = Reader_Device_AddReg
+
+[Reader_Install.NT.Services]
+AddService = WUDFRd, 0x000001fa, WUDFRD_ServiceInstall
+AddService = WinUsb, 0x000001f8, WinUsb_ServiceInstall
+
+[Reader_Install.NT.Wdf]
+UmdfService      = ez100pu, ez100pu_Install
+UmdfServiceOrder = ez100pu
+UmdfDispatcher   = WinUsb
+; The SmartCardReader class has a kernel-mode upper filter (scfilter.sys) above this
+; driver; without these the reflector fails the start with STATUS_DEVICE_CONFIGURATION_ERROR.
+UmdfKernelModeClientPolicy = AllowKernelModeClients
+UmdfFileObjectPolicy       = AllowNullAndUnknownFileObjects
+
+[ez100pu_Install]
+UmdfLibraryVersion = 2.15.0
+ServiceBinary      = %13%\ez100pu.dll
+
+[Reader_Device_AddReg]
+HKR,,"LowerFilters",0x00010008,"WinUsb"
+
+[SmartCard_AddReg]
+HKLM, System\CurrentControlSet\Services\SCardSvr,Start,0x00010001,2
+HKLM, System\CurrentControlSet\Services\CertPropSvc,Start,0x00010001,2
+
+[WUDFRD_ServiceInstall]
+DisplayName   = %WudfRdDisplayName%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %12%\WUDFRd.sys
+
+[WinUsb_ServiceInstall]
+DisplayName   = %WinUsbDisplayName%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %12%\WinUSB.sys
+
+[Strings]
+ProviderName       = "EZ100PU UMDF (local)"
+DeviceName         = "EZ100PU Smart Card Reader (UMDF)"
+DiskName           = "EZ100PU UMDF driver"
+WudfRdDisplayName  = "Windows Driver Foundation - User-mode Driver Framework Reflector"
+WinUsbDisplayName  = "WinUSB Driver"

@@ -1,0 +1,39 @@
+; ez100pu_winusb.inf - binds the Castles EZ100PU (VID 0CA6 / PID 0010) to the inbox WinUSB driver.
+; Prototype only: lets a user-mode program talk to the reader to verify the protocol.
+; No driver binary of our own is installed; winusb.sys is Microsoft's.
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = USBDevice
+ClassGUID   = {88BAE032-5A81-49f0-BC3D-A4FF138216D6}
+Provider    = %ProviderName%
+CatalogFile = ez100pu_winusb.cat
+DriverVer   = 12/02/2026,0.1.0.0
+PnpLockdown = 1
+
+[Manufacturer]
+%ProviderName% = Devices,NTamd64,NTarm64
+
+[Devices.NTamd64]
+%DeviceName% = USB_Install, USB\VID_0CA6&PID_0010
+
+[Devices.NTarm64]
+%DeviceName% = USB_Install, USB\VID_0CA6&PID_0010
+
+[USB_Install]
+Include = winusb.inf
+Needs   = WINUSB.NT
+
+[USB_Install.Services]
+Include = winusb.inf
+Needs   = WINUSB.NT.Services
+
+[USB_Install.HW]
+AddReg = Dev_AddReg
+
+[Dev_AddReg]
+HKR,,DeviceInterfaceGUIDs,0x10000,"{A12D66C8-3D38-43CC-AC60-5867265A0608}"
+
+[Strings]
+ProviderName = "EZ100PU prototype (local)"
+DeviceName   = "EZ100PU Smart Card Reader (WinUSB prototype)"

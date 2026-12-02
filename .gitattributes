@@ -1,0 +1,4 @@
+# Batch files must keep CRLF line endings.
+*.cmd text eol=crlf
+# The prototype catalog (.cat) holds the hash of the .inf exactly as signed; never rewrite it.
+prototype/package/** -text

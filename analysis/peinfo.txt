@@ -1,0 +1,249 @@
+ImageBase 0x10000  EntryPoint RVA 0x8164
+Machine 0x8664  TimeDateStamp 0x4d803a76
+  .text    va=0x00380 vsz=0x054ef raw=0x05500
+  page     va=0x05880 vsz=0x018d5 raw=0x01900
+  init     va=0x07180 vsz=0x00120 raw=0x00180
+  .rdata   va=0x07300 vsz=0x005dc raw=0x00600
+  .data    va=0x07900 vsz=0x003c8 raw=0x00400
+  .pdata   va=0x07d00 vsz=0x003b4 raw=0x00400
+  INIT     va=0x08100 vsz=0x0070e raw=0x00780
+  .rsrc    va=0x08880 vsz=0x00390 raw=0x00400
+  .reloc   va=0x08c80 vsz=0x0008a raw=0x00100
+
+Imports:
+ ntoskrnl.exe
+   0x07380  KeInitializeEvent
+   0x07388  IoDetachDevice
+   0x07390  PoSetPowerState
+   0x07398  RtlFreeUnicodeString
+   0x073a0  IofCompleteRequest
+   0x073a8  IoAttachDeviceToDeviceStack
+   0x073b0  IoIsWdmVersionAvailable
+   0x073b8  IoCreateSymbolicLink
+   0x073c0  RtlCopyUnicodeString
+   0x073c8  IoCreateDevice
+   0x073d0  KeSetEvent
+   0x073d8  IoAcquireCancelSpinLock
+   0x073e0  KeClearEvent
+   0x073e8  PoRequestPowerIrp
+   0x073f0  PoStartNextPowerIrp
+   0x073f8  PoCallDriver
+   0x07400  KeDelayExecutionThread
+   0x07408  IoBuildDeviceIoControlRequest
+   0x07410  DbgPrint
+   0x07418  KeBugCheckEx
+   0x07420  IoDeleteDevice
+   0x07428  RtlInitUnicodeString
+   0x07430  IoSetDeviceInterfaceState
+   0x07438  IoRegisterDeviceInterface
+   0x07440  IoDeleteSymbolicLink
+   0x07448  KeWaitForSingleObject
+   0x07450  KeAcquireSpinLockRaiseToDpc
+   0x07458  IofCallDriver
+   0x07460  IoAllocateIrp
+   0x07468  IoFreeIrp
+   0x07470  ExFreePool
+   0x07478  ExAllocatePool
+   0x07480  IoCancelIrp
+   0x07488  KeReleaseSpinLock
+   0x07490  IoReleaseCancelSpinLock
+   0x07498  ExQueueWorkItem
+   0x074a0  __C_specific_handler
+ SMCLIB.SYS
+   0x07300  SmartcardRawReply
+   0x07308  SmartcardExit
+   0x07310  SmartcardCreateLink
+   0x07318  SmartcardT1Reply
+   0x07320  SmartcardUpdateCardCapabilities
+   0x07328  SmartcardT0Reply
+   0x07330  SmartcardDeviceControl
+   0x07338  SmartcardT0Request
+   0x07340  SmartcardRawRequest
+   0x07348  SmartcardInitialize
+   0x07350  SmartcardT1Request
+ USBD.SYS
+   0x07360  USBD_CreateConfigurationRequestEx
+   0x07368  USBD_ParseConfigurationDescriptorEx
+   0x07370  USBD_ParseDescriptors
+
+ASCII strings (>=5):
+  0x0004d !This program cannot be run in DOS mode.
+  0x000c8 RichW
+  0x001e8 .text
+  0x0020f hpage
+  0x00237 hinit
+  0x0025f h.rdata
+  0x00287 H.data
+  0x002b0 .pdata
+  0x002d7 HINIT
+  0x00300 .rsrc
+  0x00327 B.reloc
+  0x004f1 x ATH
+  0x00910 |$ ATH
+  0x00946 D$0fD
+  0x009d6 VWATAUAVH
+  0x00ac9  A^A]A\_^
+  0x00aeb UVWATAUAVAWH
+  0x00b13 t$`A;
+  0x00c63  A_A^A]A\_^]
+  0x00ded CASTLES
+  0x012c4 L$8H3
+  0x018d5 9duK8A
+  0x01d3f WATAUAVAWH
+  0x01f01 GPu!A9F
+  0x01f6a GTA9F
+  0x01ff6 GPA9F
+  0x020b2 GPA9F
+  0x021c8 L$`E3
+  0x021ea D$`E3
+  0x021fd D$(E3
+  0x02232 L$`E3
+  0x02401 A_A^A]A\_
+  0x02505 s WATAUAVAWH
+  0x02520 D$8E3
+  0x0267c L$8H3
+  0x0269b A_A^A]A\_
+  0x026ce D$ fA
+  0x0273f D$0`y
+  0x02a04 t$ WATAUAVAWH
+  0x02b14 D$(D;
+  0x02cf6 t$$8X
+  0x02e9a A_A^A]A\_
+  0x030d6 D$!$@
+  0x030ef D$& <
+  0x031ce L$(H3
+  0x03242 l$0E3
+  0x03284 l$0E3
+  0x032d3 l$0E3
+  0x0339d l$0E3
+  0x033d6 l$0E3
+  0x03632 d$0E3
+  0x038ab d$0E3
+  0x03a12 VWATH
+  0x03cc5 @A\_^
+  0x03ed0 D$Pt!
+  0x0421b WATAVH
+  0x042b3  A^A\_
+  0x04315 WATAUAVAWH
+  0x0437a F$H!~0L
+  0x0438b H!~8I
+  0x04429 D$ E3
+  0x044bc `A_A^A]A\_
+  0x044dc d$ AUAVAWH
+  0x04538 H!~0L
+  0x04547 H!~8I
+  0x046a2 D$ E3
+  0x0473f A_A^A]
+  0x047ea T$$E3
+  0x04b4d UVWATAUAVAWH
+  0x04cc5 |$(fD
+  0x04e4f |$0E3
+  0x0506a @A_A^A]A\_^]
+  0x053f1 fffffff
+  0x05591 fffffff
+  0x057bd x ATH
+  0x05840 power off
+  0x05901 p WATAUAVAWH
+  0x05af2 0A_A^A]A\_
+  0x05b22 WATAUAVAWH
+  0x05b68 @85R!
+  0x05b8e D$PfD
+  0x05cba L$ E3
+  0x05de2 t$@@85
+  0x05e4d L$8E3
+  0x05ed6 A_A^A]A\_
+  0x05ef9 x ATH
+  0x06087 L$0E3
+  0x060ea L$0E3
+  0x0641d x ATH
+  0x06956 L$`E3
+  0x06974 D$`E3
+  0x069d0 L$`E3
+  0x06a07 WATAUAVAWH
+  0x06b1b D$`H;
+  0x06bf7 D$HH;
+  0x06dfb EZ100PU
+  0x06e9a EZ100PU
+  0x06f40 |$HD;
+  0x06f94 A_A^A]A\_
+  0x070d0 EMV101U
+  0x07510 d:\canew\pcscdriver\ezusb\windows\ezusb_3_21\objfre_win7_amd64\amd64\ezusb64.pdb
+  0x0838a ExQueueWorkItem
+  0x0839c KeReleaseSpinLock
+  0x083b0 IoCancelIrp
+  0x083be ExAllocatePool
+  0x083d0 ExFreePool
+  0x083de IoFreeIrp
+  0x083ea IoAllocateIrp
+  0x083fa IofCallDriver
+  0x0840a KeAcquireSpinLockRaiseToDpc
+  0x08428 KeWaitForSingleObject
+  0x08440 IoDeleteSymbolicLink
+  0x08458 IoRegisterDeviceInterface
+  0x08474 IoSetDeviceInterfaceState
+  0x08490 RtlInitUnicodeString
+  0x084a8 IoDeleteDevice
+  0x084ba KeSetEvent
+  0x084c8 KeInitializeEvent
+  0x084dc IoDetachDevice
+  0x084ee PoSetPowerState
+  0x08500 RtlFreeUnicodeString
+  0x08518 IofCompleteRequest
+  0x0852e IoAttachDeviceToDeviceStack
+  0x0854c IoIsWdmVersionAvailable
+  0x08566 IoCreateSymbolicLink
+  0x0857e RtlCopyUnicodeString
+  0x08596 IoCreateDevice
+  0x085a8 IoReleaseCancelSpinLock
+  0x085c2 IoAcquireCancelSpinLock
+  0x085dc KeClearEvent
+  0x085ec PoRequestPowerIrp
+  0x08600 PoStartNextPowerIrp
+  0x08616 PoCallDriver
+  0x08626 KeDelayExecutionThread
+  0x08640 IoBuildDeviceIoControlRequest
+  0x08660 DbgPrint
+  0x0866c KeBugCheckEx
+  0x0867a ntoskrnl.exe
+  0x0868a SmartcardDeviceControl
+  0x086a4 SmartcardExit
+  0x086b4 SmartcardCreateLink
+  0x086ca SmartcardT1Request
+  0x086e0 SmartcardInitialize
+  0x086f6 SmartcardRawRequest
+  0x0870c SmartcardT0Request
+  0x08722 SmartcardRawReply
+  0x08736 SmartcardT0Reply
+  0x0874a SmartcardUpdateCardCapabilities
+  0x0876c SmartcardT1Reply
+  0x0877e SMCLIB.SYS
+  0x0878c USBD_ParseConfigurationDescriptorEx
+  0x087b2 USBD_CreateConfigurationRequestEx
+  0x087d6 USBD_ParseDescriptors
+  0x087ec USBD.SYS
+  0x087f8 __C_specific_handler
+
+UTF-16 strings (>=4):
+  0x07080 \Device\EZUSB0
+  0x070a0 \DosDevices\EZUSB0
+  0x088e6 VS_VERSION_INFO
+  0x08942 StringFileInfo
+  0x08966 040904b0
+  0x0897e Comments
+  0x08990 PC/SC Compliant
+  0x089b6 CompanyName
+  0x089d0 Castles Technology Co.,Ltd
+  0x08a0e FileDescription
+  0x08a30 EZUSB Smart Card Reader Driver
+  0x08a76 FileVersion
+  0x08a90 3.21
+  0x08aa2 OriginalFilename
+  0x08ac4 ezusb.sys
+  0x08ade LegalCopyright
+  0x08afc Copyright (C) Castles Technology. 2010
+  0x08b52 ProductName
+  0x08b6c EZUSB Smart Card Reader
+  0x08ba2 ProductVersion
+  0x08bc0 1.00
+  0x08bd2 VarFileInfo
+  0x08bf2 Translation
